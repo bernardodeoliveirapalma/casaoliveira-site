@@ -379,7 +379,7 @@ html.intro .intro-ov,.intro-ov.sobe,.intro-ov.some{display:block}
   <header class="hero wrap">
     <img class="logo" src="assets/marca/horizontal-verde.png" width="904" height="128" alt="Casa Oliveira, curadoria imobiliária" data-t-alt="logoAlt">
     <div class="media arch">
-      <video data-src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <video data-src="assets/hero.mp4" data-src-d="assets/hero-d.mp4" poster="assets/hero.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="chip" data-t="badge">Ane &amp; Bernardo, mãe e filho</span>
     </div>
     <span class="t-label kicker" data-t="kicker">Curadoria imobiliária em Florianópolis</span>
@@ -955,7 +955,7 @@ trilho.addEventListener('keydown', function (e) {
 var VIDS = [];
 function vidPlay(v) {
   if (!v.isConnected || document.hidden || !v.__want) return;
-  if (!v.src) { v.src = v.getAttribute('data-src'); }
+  if (!v.src) { var d = v.getAttribute('data-src-d'); v.src = d && matchMedia('(min-width:1024px)').matches ? d : v.getAttribute('data-src'); }
   v.muted = true; v.defaultMuted = true; v.playsInline = true;
   if (!v.paused && !v.ended) return;
   var p = v.play(); if (p && p.catch) p.catch(function () {});
