@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(/[?&]intro\b/.test(location.search)||!sessionStorage.getItem('co_intro'))){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},7000)}}catch(e){}})();</script>
+<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(/[?&]intro\b/.test(location.search)||!sessionStorage.getItem('co_intro'))){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},8500)}}catch(e){}})();</script>
 <link rel="preload" as="image" href="assets/marca/close-creme.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,11 +346,12 @@ footer .t-label{color:var(--verde-esc)}
 html.intro{overflow:hidden}
 html.intro .intro-ov,.intro-ov.sobe,.intro-ov.some{display:block}
 .intro-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 24px}
-.intro-close{width:min(44vw,196px);height:auto;animation:iClose 2.4s cubic-bezier(.22,.7,.2,1) .25s both}
-.intro-nome{width:min(76vw,380px);height:auto;animation:iNome 1.7s cubic-bezier(.3,.6,.2,1) 1.5s both}
-@keyframes iClose{from{opacity:0;transform:translateY(16px) scale(1.035);filter:blur(5px);clip-path:inset(100% -2% -2% -2%)}to{opacity:1;transform:none;filter:blur(0);clip-path:inset(-2% -2% -2% -2%)}}
-@keyframes iNome{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-.intro-ov.sobe{transform:translateY(-100%);transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
+.intro-in.sai{opacity:0;transform:translateY(-14px);transition:opacity .7s ease,transform .9s cubic-bezier(.4,0,.2,1)}
+.intro-close{width:min(44vw,196px);height:auto;-webkit-mask-image:linear-gradient(to top,#000 42%,transparent 58%);mask-image:linear-gradient(to top,#000 42%,transparent 58%);-webkit-mask-size:100% 260%;mask-size:100% 260%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:iClose 3s cubic-bezier(.25,.6,.15,1) .35s both}
+.intro-nome{width:min(76vw,380px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 68%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 68%,transparent 100%);-webkit-mask-position:50% 0;mask-position:50% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:iNome 2.2s cubic-bezier(.3,.55,.15,1) 1.9s both}
+@keyframes iClose{from{opacity:0;transform:translateY(18px) scale(1.05);filter:blur(8px);-webkit-mask-position:0 0;mask-position:0 0}55%{opacity:1}to{opacity:1;transform:none;filter:blur(0);-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes iNome{from{opacity:0;filter:blur(6px);transform:translateY(8px);-webkit-mask-size:0% 100%;mask-size:0% 100%}to{opacity:1;filter:blur(0);transform:none;-webkit-mask-size:320% 100%;mask-size:320% 100%}}
+.intro-ov.sobe{transform:translateY(-100%);transition:transform 1.3s cubic-bezier(.76,0,.24,1)}
 .intro-ov.some{opacity:0;transition:opacity .45s ease}
 </style>
 </head>
@@ -1044,11 +1045,12 @@ $$('.lang button').forEach(function (b) {
   var page = document.querySelector('main'), done = false;
   function lift() {
     if (done) return; done = true;
-    ov.classList.add('sobe'); root.classList.remove('intro');
-    if (page && page.animate) page.animate([{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1100, easing: 'cubic-bezier(.2,.7,.2,1)', delay: 250, fill: 'backwards' });
-    setTimeout(function () { ov.remove(); }, 1300);
+    var inn = ov.querySelector('.intro-in'); if (inn) inn.classList.add('sai');
+    setTimeout(function () { ov.classList.add('sobe'); root.classList.remove('intro'); }, 380);
+    if (page && page.animate) page.animate([{ transform: 'translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1200, easing: 'cubic-bezier(.2,.7,.2,1)', delay: 650, fill: 'backwards' });
+    setTimeout(function () { ov.remove(); }, 1750);
   }
-  var t = setTimeout(lift, 3700);
+  var t = setTimeout(lift, 4500);
   ov.addEventListener('click', function () { clearTimeout(t); if (done) return; done = true; root.classList.remove('intro'); ov.classList.add('some'); setTimeout(function () { ov.remove(); }, 500); });
 })();
 
